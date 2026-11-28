@@ -403,6 +403,31 @@
     .clients-row{gap:10px;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;}
     .client-badge{flex:0 0 130px;}
   }
+  /* Featured posts carousel */
+.posts-banner { position: relative; }
+.posts-banner-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 14px;
+  scrollbar-width: none;
+}
+.posts-banner-track::-webkit-scrollbar { display: none; }
+.posts-banner-track .post-card { flex: 0 0 calc((100% - 56px) / 5); }
+@media (max-width: 1100px) { .posts-banner-track .post-card { flex-basis: calc((100% - 28px) / 3); } }
+@media (max-width: 700px)  { .posts-banner-track .post-card { flex-basis: 85%; } }
+.banner-btn {
+  position: absolute;
+  top: 32%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.banner-prev { left: 22px; }
+.banner-next { right: 22px; }
 </style>
 </head>
 <body>
@@ -637,6 +662,7 @@
 </section>
 
 <section class="posts posts-banner" id="featured-posts">
+  <button class="carousel-btn banner-btn banner-prev" onclick="scrollFeatured(-1)" aria-label="Previous">←</button>
     <div class="posts-banner-track" id="featured-track">
 
                 <div class="post-card">
@@ -724,6 +750,8 @@
         </div>
 
     </div>
+   <button class="carousel-btn banner-btn banner-next" onclick="scrollFeatured(1)" aria-label="Next">→</button>
+
 </section>
 
 <section id="latest-posts">
@@ -736,6 +764,7 @@
       <div class="carousel-nav">
         <button class="carousel-btn" onclick="scrollCarousel('latest-track',-1)">&#8592;</button>
         <button class="carousel-btn" onclick="scrollCarousel('latest-track',1)">&#8594;</button>
+        
       </div>
     </div>
     <div class="carousel-wrap">
@@ -1078,6 +1107,11 @@
     var cardWidth = 330 + 22;
     track.scrollBy({left: dir * cardWidth * 2, behavior: 'smooth'});
   }
+  function scrollFeatured(dir){
+  var t = document.getElementById('featured-track');
+  var c = t.querySelector('.post-card');
+  t.scrollBy({left: dir * (c.offsetWidth + 14), behavior: 'smooth'});
+}
 </script>
 </body>
 </html>
